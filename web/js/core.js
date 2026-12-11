@@ -241,6 +241,25 @@ function migrateLessons() {
   if (n) save();
 }
 
+
+/* Databases was rewritten (v3.3): accuracy moves to the new topics, and review items whose question no longer exists are dropped once */
+const DBMS_TOPICS = {'SQL': 'SQL Fundamentals', 'Functional Dependencies & Normalization': 'Functional Dependencies', 'Indexing & File Organization': 'Indexing & B+ Trees', 'Transactions & Concurrency': 'Transactions & Schedules'};
+function migrateDbms() {
+  if (S.mig && S.mig.dbms33) return;
+  Object.keys(S.acc).forEach(k => {
+    if (!k.startsWith('DBMS|') || !DBMS_TOPICS[k.slice(5)]) return;
+    const a = S.acc[k], to = 'DBMS|' + DBMS_TOPICS[k.slice(5)], b = S.acc[to] || (S.acc[to] = [0, 0]);
+    b[0] += a[0]; b[1] += a[1]; delete S.acc[k];
+  });
+  save();
+  const ids = Object.keys(S.review);
+  if (!ids.length) { (S.mig = S.mig || {}).dbms33 = 1; save(); return; }
+  GP.loadSubjects(GP.meta.subjects.map(s => s.code)).then(() => {
+    ids.forEach(id => { if (!GP.Q(id)) delete S.review[id]; });
+    (S.mig = S.mig || {}).dbms33 = 1; save();
+  }).catch(() => {});
+}
+
 async function boot() {
   document.body.insertAdjacentHTML('afterbegin', `<div id="shell" class="shell"><aside class="rail" id="rail"></aside><div class="main"><header class="top">
     <button class="ghost" id="back" hidden>← Back</button><button class="ghost only-m" id="mSubj" title="Subject"></button><div class="crumbs" id="crumbs"></div>
@@ -251,7 +270,7 @@ async function boot() {
   await loadState(); applyPrefs();
   try { GP.meta = await J('data/meta.json'); } catch (e) { document.body.innerHTML = '<div class="page"><div class="err"><b>Content could not be loaded.</b><p class="mut">Check your connection and reload.</p></div></div>'; return; }
   if (!GP.subj(S.subject)) S.subject = 'ALGO';
-  migrateLessons();
+  migrateLessons(); migrateDbms();
   window.addEventListener('hashchange', route);
   if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !GP.desktop) navigator.serviceWorker.register('sw.js').catch(() => {});
   route();

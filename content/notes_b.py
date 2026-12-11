@@ -52,69 +52,6 @@ for t in ("Cache & Memory Hierarchy", "Datapath & Control Unit", "I/O, Interrupt
       "Identify which component the statement concerns and recall its defining equation or rule.",
       "Do not mix up latency and throughput, or hit time and miss penalty.", topic=t)
 
-# ---------------- DBMS ----------------
-n("DBMS", "Cardinality", "ER cardinality (1:1, 1:N, M:N) constrains how many entities relate; participation can be total or partial. M:N relationships need their own relation.",
-  "Read the constraint from each side to get the ratio; then decide keys (1:N: key of the N side).",
-  "Total participation uses a double line; cardinality is read towards the other entity.")
-n("DBMS", "ER to relational", "Map entities to tables with their keys, M:N relationships to tables with both keys, and 1:N relationships by adding the foreign key to the N side; weak entities include the owner's key.",
-  "Count entity tables plus separate relationship tables (only where needed) to get the number of relations.",
-  "Merge a 1:1 or 1:N relationship into an existing table to reduce the count.")
-n("DBMS", "Closure & keys", "The closure X⁺ is the set of attributes determined by X using the FDs; X is a superkey if X⁺ contains all attributes and a candidate key if no proper subset does.",
-  "Start with X, repeatedly add right sides of FDs whose left side is contained, until nothing changes. Attributes never on any right side must be in every key.",
-  "A candidate key is minimal; the number of superkeys grows with every extra attribute added to keys.")
-n("DBMS", "Decomposition", "A decomposition must be lossless (no spurious tuples) and ideally dependency-preserving. A binary decomposition R → R₁, R₂ is lossless iff R₁ ∩ R₂ → R₁ or R₂.",
-  "Test losslessness with the intersection rule (or the chase for more relations) and dependency preservation by checking each FD lies within a projected relation (or its closure).",
-  "A lossless decomposition may still lose dependencies; 3NF always has a lossless dependency-preserving decomposition, BCNF not always.")
-n("DBMS", "FD theory", "Armstrong's axioms (reflexivity, augmentation, transitivity) are sound and complete; a canonical cover has single-attribute right sides, no extraneous attributes and no redundant FDs.",
-  "Derive consequences with the axioms; to minimise, remove extraneous attributes and redundant FDs one at a time.",
-  "Check redundancy using closures with the FD removed.")
-n("DBMS", "Normal forms", "1NF: atomic values. 2NF: no partial dependency on part of a key. 3NF: for every FD X→A, X is a superkey or A is prime. BCNF: every determinant is a superkey.",
-  "Find the candidate keys, list prime attributes, and test each FD against the 2NF/3NF/BCNF conditions; the highest satisfied form is the answer.",
-  "BCNF ⊂ 3NF ⊂ 2NF ⊂ 1NF; a relation with only prime attributes is in 3NF.")
-n("DBMS", "B+ trees", "In a B+ tree of order p every node holds up to p−1 keys; leaves are linked, data pointers sit in leaves, and all leaves are at the same depth. Height ≈ ⌈log_fanout N⌉.",
-  "Compute fanout from block size, key and pointer sizes, then the maximum keys per level or the number of levels for N records.",
-  "Minimum occupancy of internal nodes is ⌈p/2⌉ children; splitting promotes (internal) or copies (leaf) the middle key.")
-n("DBMS", "Blocks & index sizes", "Blocking factor = ⌊block size / record size⌋; file blocks = ⌈records / blocking factor⌉. Dense index: one entry per record; sparse index: one per block.",
-  "Compute record counts, blocks, then index entries and index blocks; a binary search over b blocks needs ⌈log₂ b⌉ accesses.",
-  "Round at every step (floor for records per block, ceil for blocks).")
-n("DBMS", "Hashing & file organization", "Static hashing maps keys to buckets by h(k); extendible and linear hashing grow the directory or bucket set dynamically. Heap files give O(n) search, sorted files O(log n), hashed files O(1) expected.",
-  "Compute the cost in block accesses for the access pattern (equality vs range) on each organisation.",
-  "Hashing does not support range queries efficiently.")
-n("DBMS", "Operator results", "Relational algebra operators: σ (select rows), π (project columns, removes duplicates), ⋈ (join), ∪, ∩, − (set operations), ÷ (division), ρ (rename).",
-  "Evaluate step by step on the given instances, remembering that results are sets (no duplicate tuples).",
-  "Division returns tuples related to every tuple of the divisor; natural join matches on all common attributes.")
-n("DBMS", "Size bounds", "Result sizes bound by operator: |σ| ≤ |R|; |R ⋈ S| ≤ |R|·|S| (cross product) and at least 0; for union max(|R|,|S|) ≤ |R ∪ S| ≤ |R|+|S|; projection never increases rows.",
-  "Find the extremes by choosing instances (all keys equal / all distinct) that maximise or minimise the result.",
-  "A foreign-key join returns at most |R| tuples; NULLs never match in a join.")
-n("DBMS", "Aggregates", "SQL aggregates (COUNT, SUM, AVG, MIN, MAX) ignore NULLs except COUNT(*); GROUP BY forms groups, HAVING filters groups after aggregation, WHERE before.",
-  "Evaluate the query in logical order: FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY.",
-  "AVG over zero non-NULL values is NULL; COUNT(col) skips NULLs.")
-n("DBMS", "Query results", "Evaluate SQL logically: FROM/JOIN, WHERE, GROUP BY, HAVING, SELECT, DISTINCT, ORDER BY. NULL comparisons are UNKNOWN, so they fail WHERE; IN/NOT IN and outer joins have special NULL behaviour.",
-  "Work through the tables row by row following the logical order and note where NULLs appear.",
-  "NOT IN with a NULL in the subquery returns no rows; COUNT(*) counts NULL rows, COUNT(col) does not.")
-n("DBMS", "Counting schedules", "The number of interleavings of transactions with n₁, n₂, … operations is (Σ nᵢ)! / Π nᵢ! (order within each transaction fixed).",
-  "Apply the multinomial formula; for serial schedules count the n! orders of transactions.",
-  "Only conflict-equivalent schedules count as the same serial order, not every interleaving.")
-n("DBMS", "Recoverability", "Schedule classes: Strict ⊂ ACA (cascadeless) ⊂ Recoverable. Recoverable: a transaction commits only after every transaction it read from commits; ACA: reads only committed values; strict: no read or write of uncommitted data.",
-  "For each read of a value written by an uncommitted transaction, check that the writer commits before the reader commits (recoverable) and whether such reads exist at all (ACA).",
-  "Serializable does not imply recoverable; recoverability concerns commit order.")
-n("DBMS", "Serializability", "A schedule is conflict-serializable iff its precedence graph is acyclic; edges Tᵢ → Tⱼ come from conflicting operations (R-W, W-R, W-W on the same item) of different transactions with Tᵢ first.",
-  "List the conflicting pairs, draw the graph and test for cycles; an acyclic graph's topological order is an equivalent serial schedule.",
-  "View-serializable schedules can exist that are not conflict-serializable (blind writes).")
-n("DBMS", "Timestamp ordering", "Basic timestamp ordering assigns each transaction a timestamp; a read of X is rejected if TS < W-ts(X), a write if TS < R-ts(X) or TS < W-ts(X) (Thomas's write rule ignores obsolete writes).",
-  "Track R-ts and W-ts of each item and process operations in schedule order, aborting violators.",
-  "Rejected transactions restart with a new timestamp.")
-n("DBMS", "Concurrency facts", "Two-phase locking guarantees conflict-serializability; strict 2PL also guarantees strictness; 2PL can deadlock, timestamp ordering cannot.",
-  "Recall the property guaranteed by each protocol and the price paid (deadlock, abort).",
-  "2PL does not prevent deadlock; conservative 2PL does.")
-n("DBMS", "Aggregates", "SQL aggregates (COUNT, SUM, AVG, MIN, MAX) ignore NULLs except COUNT(*); GROUP BY forms groups, HAVING filters groups.",
-  "Evaluate in logical order and treat NULLs carefully.",
-  "AVG of an empty/NULL-only group is NULL.")
-for t in ("ER Model", "Functional Dependencies & Normalization", "Indexing & File Organization", "Relational Algebra & Calculus", "SQL", "Transactions & Concurrency"):
-    n("DBMS", "Concepts", "Database design moves from conceptual (ER) to relational schema, normalised to avoid anomalies, queried with relational algebra/SQL and protected by transactions.",
-      "Identify the layer of the problem (design, query, storage, concurrency) and apply its definition.",
-      "Mixing up superkey, candidate key and primary key is the classic slip.", topic=t)
-
 # ---------------- DL ----------------
 n("DL", "Boolean identities", "Boolean algebra laws: De Morgan (AB)' = A' + B', (A + B)' = A'B'; absorption A + AB = A; consensus AB + A'C + BC = AB + A'C; XOR: A ⊕ B = AB' + A'B.",
   "Apply identities to simplify, or compare truth tables when in doubt.",
