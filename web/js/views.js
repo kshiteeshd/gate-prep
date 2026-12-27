@@ -92,8 +92,8 @@ V.lesson = async p => {
   const concepts = l.concepts || [...l.book.map(b => ({h: b[0], html: b[1], formulas: [], call: []})), ...l.sections];
   const num = numbered ? `${l.ch_no}.${l.no}` : '';
   let html = `<div class="read"><i id="readbar"></i></div><div class="page wide"><div class="lesson"><article class="lt">
-   <header class="lhead"><div class="crumb">${numbered ? `<span>${esc(l.section)}</span><span>Chapter ${l.ch_no} · ${esc(l.chapter)}</span>` : `<span>Chapter ${l.ch_no} · ${esc(l.chapter)}</span>`}</div>
-   <h1 class="lh1">${num ? `<span class="lnum">${num}</span>` : ''}${esc(l.title)}</h1>
+   <header class="lhead"><div class="crumb">${numbered ? `<span>${esc(l.section.replace(/^\d+\.\s*/, ''))}</span><span>${esc(l.chapter.replace(/^\d+(\.\d+)*\.?\s*/, ''))}</span>` : `<span>${esc(l.chapter)}</span>`}</div>
+   <h1 class="lh1">${esc(l.title)}</h1>
    <div class="lmeta"><button class="btn sm" id="toslides">▶ Slides</button><span>${l.minutes} min read</span><span>GATE weight <b class="stars">${'★'.repeat(l.weight)}${'☆'.repeat(5 - l.weight)}</b></span>${l.examples.length ? `<span>${l.examples.length} worked examples</span>` : ''}${stest ? `<span>${stest.q.length}-question test</span>` : ''}</div>
    <div class="tocm"><details><summary>Contents</summary><div id="tocm" class="stack" style="padding:var(--s1) 0"></div></details></div></header>`;
   const goals = concepts.length > 1 ? `<div class="goals"><span class="lbl">In this ${numbered ? 'sub-chapter' : 'lesson'}</span><ol>${concepts.map(c => `<li>${esc(c.h)}</li>`).join('')}</ol></div>` : '';

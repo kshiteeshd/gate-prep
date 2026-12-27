@@ -29,8 +29,8 @@ function build(l, prac, ctx) {
   const add = (phase, tag, kind, title, html, x = {}) => sl.push(Object.assign({phase, tag, kind, title, html, frags: fragN(html)}, x));
   const callKind = k => ({key: 'key', tip: 'tip', trap: 'trap', warn: 'trap', note: 'note'}[k] || 'note');
 
-  add('Start', numbered ? `${l.section} · Chapter ${l.ch_no}` : `Chapter ${l.ch_no}`, 'title', l.title,
-    `${l.chapter && l.chapter !== l.title ? `<div class="d-chap">${esc(l.chapter)}</div>` : ''}
+  add('Start', numbered ? l.section.replace(/^\d+\.\s*/, '') : l.topic, 'title', l.title,
+    `${l.chapter && l.chapter.replace(/^\d+(\.\d+)*\.?\s*/, '').toLowerCase() !== l.title.toLowerCase() ? `<div class="d-chap">${esc(l.chapter.replace(/^\d+(\.\d+)*\.?\s*/, ''))}</div>` : ''}
      <div class="d-meta"><span>${l.minutes} min</span><span>${'★'.repeat(l.weight)}${'☆'.repeat(5 - l.weight)} GATE weight</span>${l.examples.length ? `<span>${l.examples.length} worked examples</span>` : ''}${stest ? `<span>${stest.q.length}-question test</span>` : ''}</div>
      ${concepts.length > 1 ? `<ol class="d-goals">${concepts.map(c => `<li class="frag">${esc(c.h)}</li>`).join('')}</ol>` : ''}`);
   add('Idea', 'The big idea', 'key', 'In one line', `<p class="d-big">${l.key}</p>`);
