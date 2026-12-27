@@ -372,3 +372,58 @@ details.fold[open]>summary{margin-bottom:6px}
 .lt .runin li{position:relative;padding-left:20px;margin:8px 0}
 .lt .runin li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--acc)}
 .cbox.brief{margin-top:18px}
+
+/* ---------- lesson slideshow ---------- */
+.deck{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;outline:none}
+.d-top{display:flex;align-items:center;gap:var(--s1);padding:10px 16px;padding-top:max(10px,env(safe-area-inset-top))}
+.d-x{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:var(--mut);font-size:18px}.d-x:hover{background:var(--bg2);color:var(--ink)}
+.d-ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}.d-ttl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.d-ttl span{font:700 11px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
+.d-btn{border:1px solid var(--line2);background:transparent;color:var(--ink);border-radius:8px;padding:6px 12px;font:600 13px var(--sans);cursor:pointer}.d-btn:hover{background:var(--bg2)}
+.d-prog{height:4px;background:var(--line)}.d-prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .35s ease}
+.d-stage{flex:1;overflow:auto;display:flex;padding:24px 16px}
+.d-slide{margin:auto;width:100%;max-width:820px}
+.d-slide.from-r .sl{animation:slR .32s ease both}.d-slide.from-l .sl{animation:slL .32s ease both}
+@keyframes slR{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes slL{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.d-slide .sl,.frag.on{animation:none!important}.d-prog i{transition:none}}
+.sl{--c:var(--acc);font-size:20px;line-height:1.65}
+.sl-tag{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c);margin-bottom:8px}
+.sl-h{font:700 clamp(26px,4.2vw,38px)/1.2 var(--sans);margin:0 0 20px;letter-spacing:-.01em}
+.sl-b{max-width:70ch}
+.sl .prose p,.sl .prose ul,.sl .prose ol{margin:0 0 16px}.sl .prose li{margin:8px 0}
+.sl .prose table{font-size:17px}.sl .prose pre{font-size:16px}
+.frag{display:none}.frag.on{display:revert;animation:fragIn .3s ease both}
+li.frag.on{display:list-item}
+@keyframes fragIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.d-big{font-size:clamp(21px,3vw,27px);line-height:1.5;margin:0;font-weight:500}
+.d-emoji{font-size:64px;line-height:1;margin-bottom:12px}
+.k-title{text-align:center}.k-title .sl-b{margin:0 auto}.k-title .sl-h{font-size:clamp(30px,5.5vw,50px)}
+.d-num{font:700 15px var(--mono);color:var(--acc);margin-bottom:6px}.d-chap{color:var(--mut);margin-bottom:16px}
+.d-meta{display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:center;font-size:14px;color:var(--mut);margin-bottom:22px}
+.d-goals{text-align:left;display:inline-block;color:var(--ink);font-size:18px;margin:0;padding-left:26px}.d-goals li{margin:6px 0}
+.k-key{--c:var(--acc)}.k-key .sl-b{border-left:5px solid var(--acc);padding:6px 0 6px 20px}
+.k-def{--c:var(--c-def)}.k-def .sl-h{color:var(--c-def)}.k-def .sl-b{background:color-mix(in srgb,var(--c-def) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--c-def) 30%,var(--line));border-radius:12px;padding:20px 24px}
+.k-thm{--c:var(--c-thm)}.k-thm .sl-b{background:color-mix(in srgb,var(--c-thm) 7%,var(--bg));border-left:5px solid var(--c-thm);border-radius:8px;padding:16px 22px}
+.k-trap{--c:var(--c-trap)}.k-trap .sl-h{color:var(--c-trap)}.k-trap .sl-b{border-left:5px solid var(--c-trap);padding-left:20px}
+.k-tip{--c:var(--c-tip)}.k-tip .sl-b{border-left:5px solid var(--c-tip);padding-left:20px}
+.k-note{--c:var(--c-note)}.k-analogy{--c:var(--c-tip);text-align:center}.k-analogy .sl-b{margin:0 auto}
+.k-ex{--c:var(--c-ex)}.k-ex .sl-h{color:var(--c-ex)}
+.d-prob{background:color-mix(in srgb,var(--c-ex) 7%,var(--bg));border:1px solid color-mix(in srgb,var(--c-ex) 28%,var(--line));border-radius:12px;padding:6px 20px;margin-bottom:16px}
+.d-steps{list-style:none;counter-reset:st;padding:0;margin:0}.d-steps li{counter-increment:st;position:relative;padding:6px 0 6px 40px;margin:6px 0}
+.d-steps li::before{content:counter(st);position:absolute;left:0;top:8px;width:28px;height:28px;border-radius:50%;background:var(--c-ex);color:#fff;font:700 14px/28px var(--sans);text-align:center}
+.d-steps p,.d-ans p,.d-prob p{margin:4px 0}
+.d-ans{margin-top:14px;border:2px solid var(--c-ex);border-radius:12px;padding:10px 18px;background:color-mix(in srgb,var(--c-ex) 9%,var(--bg))}
+.d-ans>span{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c-ex);display:block}
+.k-quick .qopts,.k-prac .check{margin-top:4px}.k-quick .opt{font-size:18px}
+.k-sum .ticks{font-size:20px}.k-sum .ticks li{margin:12px 0}
+.d-end{text-align:center}.d-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0 8px}
+.d-again{background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;font-size:14px}
+.d-nav{display:flex;align-items:center;gap:12px;padding:12px 16px;padding-bottom:max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--bg)}
+.d-nav .btn{min-width:110px;justify-content:center;padding:12px 20px;font-size:16px}.d-nav .btn:disabled{opacity:.35;cursor:default}
+.d-count{flex:1;text-align:center;font:600 13px var(--mono);color:var(--mut)}
+.d-outline{position:absolute;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--bg);border-left:1px solid var(--line2);box-shadow:-8px 0 30px rgba(0,0,0,.18);overflow:auto;padding:12px;z-index:3}
+.d-outline ul{list-style:none;margin:0;padding:0}.d-outline li{padding:9px 12px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;gap:10px;align-items:baseline}
+.d-outline li:hover{background:var(--bg2)}.d-outline li.on{background:var(--accbg);color:var(--acc);font-weight:650}
+.d-outline .ph{font:700 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);min-width:64px}
+@media(max-width:640px){.sl{font-size:18px}.d-stage{padding:16px 14px}.d-nav .btn{min-width:90px;padding:12px 14px}.d-btn#d-page{display:none}.sl-h{margin-bottom:14px}}

@@ -49,7 +49,7 @@ V.learn = async () => {
   const numbered = ls.some(l => l.section);
   const lrow = (c, l) => `<a class="lrow" href="#/lesson/${l.slug}"><span class="dot ${lessonDone(l.slug) ? 'done' : ''}">${lessonDone(l.slug) ? '✓' : ''}</span>
       <span><b>${numbered ? `<span class="num">${c.n}.${l.no}</span> ` : ''}${esc(l.title)}</b><span class="sm mut">${l.minutes} min${numbered ? '' : ' · ' + esc(l.topic)}${l.widget !== 'none' ? ' · interactive' : ''}</span></span>
-      <span class="btn sm ${nl && nl.slug === l.slug ? 'pri' : ''}">${lessonDone(l.slug) ? 'Read again' : nl && nl.slug === l.slug ? (done ? 'Continue' : 'Start') : 'Open'}</span></a>`;
+      <span class="btn sm ${nl && nl.slug === l.slug ? 'pri' : ''}">${lessonDone(l.slug) ? 'Watch again' : (S().lessons[l.slug] && S().lessons[l.slug].slide > 0) ? 'Resume' : nl && nl.slug === l.slug ? (done ? 'Continue' : 'Start') : 'Open'}</span></a>`;
   const chap = c => { const d = c.all.filter(l => lessonDone(l.slug)).length;
     return `<div class="chapter"><div class="row sp wrap" style="gap:var(--s1)"><div><div class="eyebrow">Chapter ${c.n} · ${c.all.length} sub-chapters</div><h3 class="chh">${esc(c.name)}</h3></div><span class="sm mut">${d}/${c.all.length} done</span></div>${c.ls.map(l => lrow(c, l)).join('')}</div>`; };
   let body;
@@ -82,6 +82,10 @@ V.lesson = async p => {
   const l = await GP.json('data/lesson/' + p[2] + '.json');
   if (S().subject !== l.subject) { S().subject = l.subject; GP.save(); GP.chrome(); }
   const prac = await lessonPractice(l), secs = [], numbered = !!l.section, stest = (await GP.tests()).find(t => t.id === 'sub-' + l.slug);
+  if (!S().readPage) {
+    const all = GP.lessonsOf(l.subject), nx0 = all[all.findIndex(x => x.slug === l.slug) + 1];
+    return GP.deck(l, prac, {esc, LET, numbered, stest, $, $$, typeset, lessonDone, ensureWidgets, nextHref: nx0 ? ['#/lesson/' + nx0.slug, nx0.title] : null});
+  }
   /* the lesson template: header · key idea · definitions · concepts · try it · worked examples · proofs · notes · mistakes · quick check · practice · summary */
   const sec = (id, h, body, cls = '') => { secs.push([id, h]); return `<section class="sec ${cls}" id="${id}"><h2 class="lh2">${h}</h2>${body}</section>`; };
   const box = (kind, label, body) => `<div class="cbox ${kind}"><span class="lbl">${esc(label)}</span>${body}</div>`;
@@ -90,7 +94,7 @@ V.lesson = async p => {
   let html = `<div class="read"><i id="readbar"></i></div><div class="page wide"><div class="lesson"><article class="lt">
    <header class="lhead"><div class="crumb">${numbered ? `<span>${esc(l.section)}</span><span>Chapter ${l.ch_no} · ${esc(l.chapter)}</span>` : `<span>Chapter ${l.ch_no} · ${esc(l.chapter)}</span>`}</div>
    <h1 class="lh1">${num ? `<span class="lnum">${num}</span>` : ''}${esc(l.title)}</h1>
-   <div class="lmeta"><span>${l.minutes} min read</span><span>GATE weight <b class="stars">${'★'.repeat(l.weight)}${'☆'.repeat(5 - l.weight)}</b></span>${l.examples.length ? `<span>${l.examples.length} worked examples</span>` : ''}${stest ? `<span>${stest.q.length}-question test</span>` : ''}</div>
+   <div class="lmeta"><button class="btn sm" id="toslides">▶ Slides</button><span>${l.minutes} min read</span><span>GATE weight <b class="stars">${'★'.repeat(l.weight)}${'☆'.repeat(5 - l.weight)}</b></span>${l.examples.length ? `<span>${l.examples.length} worked examples</span>` : ''}${stest ? `<span>${stest.q.length}-question test</span>` : ''}</div>
    <div class="tocm"><details><summary>Contents</summary><div id="tocm" class="stack" style="padding:var(--s1) 0"></div></details></div></header>`;
   const goals = concepts.length > 1 ? `<div class="goals"><span class="lbl">In this ${numbered ? 'sub-chapter' : 'lesson'}</span><ol>${concepts.map(c => `<li>${esc(c.h)}</li>`).join('')}</ol></div>` : '';
   html += sec('s-idea', 'Key idea', box('key', 'In one line', l.key) + (l.analogy ? `<div class="analogy"><span class="em">${l.analogy[0]}</span><div><b>${esc(l.analogy[1])}</b><div>${l.analogy[2]}</div></div></div>` : '') + goals);
@@ -114,6 +118,7 @@ V.lesson = async p => {
    <nav class="toc">${secs.map(s => `<a data-s="${s[0]}">${s[1].replace(/<span class="cn">(\d+)<\/span>/, '$1. ')}</a>`).join('')}</nav></div></div>`;
   GP.after = async v => {
     const L = S().lessons[l.slug] || (S().lessons[l.slug] = {}), art = $('article', v);
+    $('#toslides', v).onclick = () => { S().readPage = 0; GP.save(); GP.route(); };
     $('#tocm', v).innerHTML = secs.map(s => `<a class="link" data-s="${s[0]}">${s[1].replace(/<span class="cn">(\d+)<\/span>/, '$1. ')}</a>`).join('');
     $$('[data-s]', v).forEach(a => a.onclick = () => { $('#' + a.dataset.s).scrollIntoView({behavior: 'smooth'}); const d = $('.tocm details', v); d && (d.open = false); });
     $$('.quick', art).forEach(card => { const q = l.quick[+card.dataset.i]; $$('.opt', card).forEach(b => b.onclick = () => {
