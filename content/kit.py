@@ -105,6 +105,8 @@ def build_curated(g, rng):
             o = list(opts)
             rng.shuffle(o)
             q = dict(qtype="single" if kind == "s" else "multiple", text=text, options=o, answer=corr)
+        if g["subject"] == "OS" and kind != "n" and len(expl) < 60:   # short curated reasons are made self-contained
+            expl = "The correct %s: %s. %s" % ("choice is" if kind == "s" else "choices are", "; ".join(corr), expl)
         q.update(subject=g["subject"], topic=g["topic"], subtopic=g["sub"], diff=diff, marks=marks, expl=expl, src="curated")
         out.append(q)
     return out

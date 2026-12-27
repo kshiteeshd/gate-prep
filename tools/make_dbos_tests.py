@@ -7,7 +7,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from content import dbmslib as D, g_os as O  # noqa: E402
+from content import dbmslib as D, oslib as O  # noqa: E402
 
 rng = random.Random(21)
 T = []

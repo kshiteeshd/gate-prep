@@ -186,12 +186,12 @@ KEYS = {
              ("Relational Algebra & Calculus", r"relational algebra|calculus|natural join|projection|division"),
              ("ER Model", r"entity|er model|er diagram|relationship set|cardinality|participation|weak entity"),
              ("Relational Model & Integrity", r"relational model|relation scheme|foreign key|primary key|prime attribute|super ?key|candidate key")],
-    "OS": [("Deadlocks", r"deadlock|banker|resource allocation|safe state"),
-           ("Synchronization", r"semaphore|mutex|critical section|peterson|monitor|race condition|test.and.set|wait\(|signal\("),
-           ("CPU Scheduling", r"schedul|turnaround|waiting time|round robin|sjf|fcfs|priority|quantum|burst"),
-           ("File Systems & Disk Scheduling", r"disk|file system|inode|sector|cylinder|seek|raid|block pointer|directory|fat "),
-           ("Memory Management & Paging", r"page|frame|tlb|segment|virtual|memory|thrash|fragmentation|swap|translation|belady"),
-           ("Processes, Threads & Syscalls", r"fork|process|thread|system call|interrupt|context switch|kernel|zombie|orphan")],
+    "OS": [("Deadlock Conditions & RAG", r"deadlock|banker|resource allocation|safe state"),
+           ("Semaphores", r"semaphore|mutex|critical section|peterson|monitor|race condition|test.and.set|wait\(|signal\("),
+           ("Scheduling Fundamentals", r"schedul|turnaround|waiting time|round robin|sjf|fcfs|priority|quantum|burst"),
+           ("Disk Structure & Scheduling", r"disk|file system|inode|sector|cylinder|seek|raid|block pointer|directory|fat "),
+           ("Paging", r"page|frame|tlb|segment|virtual|memory|thrash|fragmentation|swap|translation|belady"),
+           ("Process Concept & States", r"fork|process|thread|system call|interrupt|context switch|kernel|zombie|orphan")],
     "CN": [("IP Addressing & Subnetting", r"subnet|ip address|cidr|netmask|ipv4|ipv6|fragment|mtu|header length|datagram|nat |arp|dhcp|icmp|class [abc]"),
            ("Routing", r"routing|rip |ospf|bgp|distance vector|link state|bellman|dijkstra|router"),
            ("Transport Layer (TCP/UDP)", r"tcp|udp|congestion|window|slow start|sequence number|handshake|port|segment|rtt"),
@@ -238,7 +238,7 @@ KEYS = {
              ("Combinatorics & Recurrences", r"permutation|combination|ways|arrange|recurrence|pigeonhole|inclusion|binomial|generating function|counting|derangement|choose"),
              ("Sets, Relations & Functions", r"relation|function|set|reflexive|symmetric|transitive|equivalence|injective|surjective|bijective|cardinality|partition|power set")],
 }
-DEFAULT_TOPIC = {"DBMS": "ER Model", "OS": "Processes, Threads & Syscalls", "CN": "Layering & Physical Layer", "COA": "Instruction Formats & Addressing Modes",
+DEFAULT_TOPIC = {"DBMS": "ER Model", "OS": "Process Concept & States", "CN": "Layering & Physical Layer", "COA": "Instruction Formats & Addressing Modes",
                  "PDS": "C Programming & Pointers", "ALGO": "Asymptotic Analysis", "CD": "Parsing (LL & LR)", "TOC": "Regular Languages & Finite Automata",
                  "DL": "Boolean Algebra & Minimization", "ENGM": "Sets, Relations & Functions"}
 

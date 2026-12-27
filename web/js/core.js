@@ -242,22 +242,26 @@ function migrateLessons() {
 }
 
 
-/* Databases was rewritten (v3.3): accuracy moves to the new topics, and review items whose question no longer exists are dropped once */
-const DBMS_TOPICS = {'SQL': 'SQL Fundamentals', 'Functional Dependencies & Normalization': 'Functional Dependencies', 'Indexing & File Organization': 'Indexing & B+ Trees', 'Transactions & Concurrency': 'Transactions & Schedules'};
+/* Databases (v3.3) and Operating Systems (v3.4) were rewritten: accuracy moves to the new topics, and review items whose question no longer exists are dropped once */
+const OLD_TOPICS = {
+  DBMS: ['dbms33', {'SQL': 'SQL Fundamentals', 'Functional Dependencies & Normalization': 'Functional Dependencies', 'Indexing & File Organization': 'Indexing & B+ Trees', 'Transactions & Concurrency': 'Transactions & Schedules'}],
+  OS: ['os34', {'Processes, Threads & Syscalls': 'Process Concept & States', 'CPU Scheduling': 'Scheduling Fundamentals', 'Synchronization': 'Semaphores', 'Deadlocks': 'Deadlock Avoidance & Safe States', 'Memory Management & Paging': 'Paging', 'File Systems & Disk Scheduling': 'Disk Structure & Scheduling'}]};
 function migrateDbms() {
-  if (S.mig && S.mig.dbms33) return;
-  Object.keys(S.acc).forEach(k => {
-    if (!k.startsWith('DBMS|') || !DBMS_TOPICS[k.slice(5)]) return;
-    const a = S.acc[k], to = 'DBMS|' + DBMS_TOPICS[k.slice(5)], b = S.acc[to] || (S.acc[to] = [0, 0]);
-    b[0] += a[0]; b[1] += a[1]; delete S.acc[k];
+  Object.entries(OLD_TOPICS).forEach(([subj, [flag, map]]) => {
+    if (S.mig && S.mig[flag]) return;
+    Object.keys(S.acc).forEach(k => {
+      if (!k.startsWith(subj + '|') || !map[k.slice(subj.length + 1)]) return;
+      const a = S.acc[k], to = subj + '|' + map[k.slice(subj.length + 1)], b = S.acc[to] || (S.acc[to] = [0, 0]);
+      b[0] += a[0]; b[1] += a[1]; delete S.acc[k];
+    });
+    save();
+    const ids = Object.keys(S.review);
+    if (!ids.length) { (S.mig = S.mig || {})[flag] = 1; save(); return; }
+    GP.loadSubjects(GP.meta.subjects.map(s => s.code)).then(() => {
+      ids.forEach(id => { if (!GP.Q(id)) delete S.review[id]; });
+      (S.mig = S.mig || {})[flag] = 1; save();
+    }).catch(() => {});
   });
-  save();
-  const ids = Object.keys(S.review);
-  if (!ids.length) { (S.mig = S.mig || {}).dbms33 = 1; save(); return; }
-  GP.loadSubjects(GP.meta.subjects.map(s => s.code)).then(() => {
-    ids.forEach(id => { if (!GP.Q(id)) delete S.review[id]; });
-    (S.mig = S.mig || {}).dbms33 = 1; save();
-  }).catch(() => {});
 }
 
 async function boot() {

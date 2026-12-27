@@ -194,7 +194,7 @@ def ensure_ready():
                 import_legacy(base)
         db.set_setting("legacy_done", True)
     # subjects whose question bank was rewritten from scratch: the old imported questions are retired (kept for old attempts, never served)
-    db.run("UPDATE questions SET active=0 WHERE src='legacy' AND subject='DBMS'")
+    db.run("UPDATE questions SET active=0 WHERE src='legacy' AND subject IN ('DBMS','OS')")
     if db.get_setting("tests_ver") != TESTS_VER:
         db.run("DELETE FROM tests WHERE id NOT IN (SELECT test_id FROM attempts WHERE test_id IS NOT NULL)")
         db.run("DELETE FROM tests WHERE kind='mini'")

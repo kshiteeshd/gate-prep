@@ -87,7 +87,7 @@ async function practiceRun(cfg, root) {
     const left = R.qids.filter(id => !R.ans[id]).length;
     if (!auto && left && !review && !confirm(`${left} question${left > 1 ? 's' : ''} not attempted yet. Finish and see results?`)) return;
     clearInterval(tick); GP.cleanup = null;
-    const items = R.qids.map(id => { const a = R.ans[id]; return {id, ok: !!(a && a.ok), skipped: !a, t: a ? a.t : 0}; });
+    const items = R.qids.map(id => { const a = R.ans[id]; return {id, ok: !!(a && a.ok), skipped: !a, t: a ? a.t : 0, sel: a && a.sel && a.sel.length ? a.sel : undefined, num: a ? a.num : undefined}; });
     const attempted = items.filter(i => !i.skipped);
     if (review) {
       const right = attempted.filter(i => i.ok).length; delete S().running[cfg.key]; GP.save();
@@ -207,7 +207,7 @@ F.test = async (p, root) => {
   }
   function submit() {
     if (!R || R.done) return; R.done = true; stamp(); clearInterval(tmr); document.removeEventListener('keydown', keys);
-    const items = qs.map(q => { const a = R.ans[q.i] || {}, got = has(q.i), st = got ? GP.judge(q, a.sel, a.num) : 'skip'; return {id: q.i, ok: st === 'ok', skipped: !got, t: a.t || 0, sec: t.sec[qs.indexOf(q)]}; });
+    const items = qs.map(q => { const a = R.ans[q.i] || {}, got = has(q.i), st = got ? GP.judge(q, a.sel, a.num) : 'skip'; return {id: q.i, ok: st === 'ok', skipped: !got, t: a.t || 0, sec: t.sec[qs.indexOf(q)], sel: got && q.y !== 'n' ? a.sel : undefined, num: got && q.y === 'n' ? a.num : undefined}; });
     items.forEach(x => { if (!x.skipped) GP.record(GP.Q(x.id), x.ok, ''); });
     const score = items.reduce((a, x) => a + (x.skipped ? 0 : GP.marksFor(GP.Q(x.id), x.ok ? 'ok' : 'bad')), 0);
     S().tests.push({id: Date.now().toString(36), tid: t.id, title: t.ti, kind: t.k, when: today(), dry: R.dry, used: Math.max(0, Math.round(t.m * 60 - (R.endAt - Date.now()) / 1000)), minutes: t.m, items, score, max: tm});
@@ -221,6 +221,7 @@ F.test = async (p, root) => {
 /* ---------- results ---------- */
 V.result = async p => {
   const h = S().tests[+p[2]]; if (!h) return '<div class="page"><p>Result not found.</p></div>';
+  try { const tt = (await GP.tests()).find(x => x.id === h.tid); if (tt) await GP.loadSubjects(tt.u); } catch (e) {}
   const items = h.items || [], n = items.length, ans = items.filter(x => !x.skipped), acc = pct(ans.filter(x => x.ok).length, ans.length);
   const subs = [...new Set(items.map(x => (GP.qi[x.id] || {}).sub).filter(Boolean))];
   const tot = items.reduce((a, x) => a + x.t, 0), avg = tot / (n || 1) || 1, mx = Math.max(...items.map(x => x.t), 1);
@@ -243,6 +244,7 @@ V.result = async p => {
     <p class="mut sm" style="margin-top:var(--s1)">${compact ? 'The 25 slowest questions. ' : ''}The dark line is your average (${mmss(avg)}). Amber bars took much longer than that.</p></div>
     <div><h2 class="h2" style="margin-bottom:var(--s2)">What to change</h2><div class="stack">${lines.map(l => `<p class="fb ${l[0]}">${l[1]}</p>`).join('')}</div>
     ${topicRows.length ? `<h2 class="h2" style="margin:var(--s3) 0 var(--s1)">Weakest topics here</h2>${topicRows.map(([k, v]) => { const [s, t] = k.split('|'); return `<div class="trow k2" style="padding:var(--s1) 0"><span>${esc(t)}<span class="sm mut"> · ${esc(s)}</span></span><span class="mono sm">${v[1]}/${v[0]}</span></div>`; }).join('')}` : ''}</div></div>` : (n ? '' : '<p class="mut">The detailed breakdown is not available for this older attempt.</p>')}
+   ${n && items.some(x => !x.skipped) ? `<h2 class="h2" style="margin:var(--s3) 0 var(--s1)">Your answers</h2><div class="tw2"><table class="t"><tr><th>Q</th><th>Your answer</th><th>Correct</th><th></th></tr>${items.map((x, k) => { const q = GP.qi[x.id]; if (!q || x.skipped) return ''; const L = 'ABCDEFGH'; const mine = q.y === 'n' ? (x.num ?? '—') : (x.sel && x.sel.length ? x.sel.map(i => L[i]).join(', ') : '—'); const right = q.y === 'n' ? q.a + (q.tol ? ' (±' + q.tol + ')' : '') : q.a.map(i => L[i]).join(', '); return `<tr><td>${k + 1}</td><td class="mono">${esc(String(mine))}</td><td class="mono">${esc(String(right))}</td><td class="${x.ok ? 'ok' : 'no'}">${x.ok ? '✓' : '✗'}</td></tr>`; }).join('')}</table></div>` : ''}
    <hr class="rule"><div class="row wrap">${missed ? '<a class="btn pri" href="#/review">Review the ' + missed + ' missed →</a>' : ''}<a class="btn ${missed ? '' : 'pri'}" href="#/tests">All tests</a><a class="btn" href="#/practice">Practice</a></div></div>`;
 };
 })();
