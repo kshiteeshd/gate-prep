@@ -174,18 +174,18 @@ def truncated(stem, qtype):
 
 
 KEYS = {
-    "DBMS": [("Recovery", r"crash|checkpoint|redo|undo list|log record|recover"),
-             ("Concurrency Control", r"two.phase|2pl|timestamp|deadlock|locking|wait.die|wound"),
-             ("Transactions & Schedules", r"schedule|serializab|acid|transaction|isolation"),
-             ("Indexing & B+ Trees", r"b\+? ?tree|b-tree|index|clustering"),
-             ("Storage & File Organization", r"hash|disk|block size|file organi|blocking factor|record size"),
-             ("Normal Forms & Decomposition", r"bcnf|3 ?nf|2 ?nf|normal form|decomposition|lossless|dependency preserving"),
+    "DBMS": [("Log-Based Recovery", r"crash|checkpoint|redo|undo list|log record|recover"),
+             ("Concurrency Protocols", r"two.phase|2pl|timestamp|deadlock|locking|wait.die|wound"),
+             ("Serializability", r"schedule|serializab|acid|transaction|isolation"),
+             ("B-Trees & B+ Trees", r"b\+? ?tree|b-tree|index|clustering"),
+             ("Hashing", r"hash|disk|block size|file organi|blocking factor|record size"),
+             ("Boyce-Codd Normal Form", r"bcnf|3 ?nf|2 ?nf|normal form|decomposition|lossless|dependency preserving"),
              ("Functional Dependencies", r"functional dependenc|closure|minimal cover|fd set"),
              ("Advanced SQL", r"not in|exists|nested|subquer|trigger"),
              ("SQL Fundamentals", r"select |sql|group by|inner join|outer join"),
-             ("Relational Algebra & Calculus", r"relational algebra|calculus|natural join|projection|division"),
-             ("ER Model", r"entity|er model|er diagram|relationship set|cardinality|participation|weak entity"),
-             ("Relational Model & Integrity", r"relational model|relation scheme|foreign key|primary key|prime attribute|super ?key|candidate key")],
+             ("Advanced Operations", r"relational algebra|calculus|natural join|projection|division"),
+             ("Entities", r"entity|er model|er diagram|relationship set|cardinality|participation|weak entity"),
+             ("Relational Model", r"relational model|relation scheme|foreign key|primary key|prime attribute|super ?key|candidate key")],
     "OS": [("Deadlock Conditions & RAG", r"deadlock|banker|resource allocation|safe state"),
            ("Semaphores", r"semaphore|mutex|critical section|peterson|monitor|race condition|test.and.set|wait\(|signal\("),
            ("Scheduling Fundamentals", r"schedul|turnaround|waiting time|round robin|sjf|fcfs|priority|quantum|burst"),
@@ -238,7 +238,7 @@ KEYS = {
              ("Combinatorics & Recurrences", r"permutation|combination|ways|arrange|recurrence|pigeonhole|inclusion|binomial|generating function|counting|derangement|choose"),
              ("Sets, Relations & Functions", r"relation|function|set|reflexive|symmetric|transitive|equivalence|injective|surjective|bijective|cardinality|partition|power set")],
 }
-DEFAULT_TOPIC = {"DBMS": "ER Model", "OS": "Process Concept & States", "CN": "Layering & Physical Layer", "COA": "Instruction Formats & Addressing Modes",
+DEFAULT_TOPIC = {"DBMS": "Entities", "OS": "Process Concept & States", "CN": "Layering & Physical Layer", "COA": "Instruction Formats & Addressing Modes",
                  "PDS": "C Programming & Pointers", "ALGO": "Asymptotic Analysis", "CD": "Parsing (LL & LR)", "TOC": "Regular Languages & Finite Automata",
                  "DL": "Boolean Algebra & Minimization", "ENGM": "Sets, Relations & Functions"}
 

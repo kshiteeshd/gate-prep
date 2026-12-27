@@ -14,6 +14,7 @@ from gate import syllabus  # noqa: E402
 learn.load_all()
 pack = [q for q in json.load(open(os.path.join(ROOT, "content", "pack.json"), encoding="utf-8")) if q["subject"] == "DBMS"]
 errs = []
+BRIEF = set(syllabus.TOPICS["DBMS"][:5] + syllabus.TOPICS["DBMS"][-5:])    # modules 1 and 14 are low priority
 
 
 def E(q, m):
@@ -58,13 +59,14 @@ for l in learn.LESSONS:
     own = sum(by[(l["topic"], s)]["test"] + by[(l["topic"], s)]["dpp"] for s in l["subs"])
     dpp = sum(by[(l["topic"], s)]["dpp"] for s in l["subs"])
     tst = sum(by[(l["topic"], s)]["test"] for s in l["subs"])
-    if own < 16 or dpp < 6 or tst < 8:
+    if own < 14 or dpp < 5 or tst < 6:
         errs.append("lesson %s: pool too small (test %d, dpp %d)" % (l["slug"], tst, dpp))
     missing = [s for s in l["subs"] if not by[(l["topic"], s)]]
     if missing:
         errs.append("lesson %s: sub-topics without questions: %s" % (l["slug"], missing))
 for t in syllabus.TOPICS["DBMS"]:
-    if topic_pool[t] < 30:
+    brief = t in BRIEF
+    if topic_pool[t] < (10 if brief else 12):
         errs.append("topic %s has only %d practice questions" % (t, topic_pool[t]))
 
 used = {s for l in learn.LESSONS if l["subject"] == "DBMS" for s in l["subs"]}

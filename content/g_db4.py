@@ -287,15 +287,14 @@ def nf_story(U, fds):
     return " ".join(out)
 
 
-@gen(S, NFT, "2NF and 3NF", n=90, diff="medium", marks=2)
-def nf_23(r):
+def nf_23(r, kinds):
     U = list("ABCDEF"[:r.choice([4, 5, 5])])
     fds = rand_fd_set(r, U, r.randint(2, 4))
     nf = D.highest_nf(U, fds)
     assert nf == D.highest_nf_bruteforce(U, fds)
     ctx = "%s with FDs %s." % (sch(U), fd_text(fds))
     story = nf_story(U, fds)
-    kind = r.choice(["highest", "is2", "is3", "partial_count", "prime"])
+    kind = r.choice(kinds)
     rank = {"1NF": 1, "2NF": 2, "3NF": 3, "BCNF": 4}
     if kind == "highest":
         return mcq(r, ctx + " Assume R contains only atomic values. What is the highest normal form R satisfies?", nf, [x for x in ["1NF", "2NF", "3NF", "BCNF"] if x != nf], story)
@@ -313,6 +312,16 @@ def nf_23(r):
     prime = {a for k in keys for a in k}
     viol = [(l, rr) for l, rr in fds if not set(rr) <= set(l) and not D.closure(l, fds) >= set(U) and not set(rr) - set(l) <= prime]
     return nat(r, ctx + " How many of the given FDs violate 3NF (non-trivial, left side not a superkey, and the right side contains a non-prime attribute)?", len(viol), story + " Violating FDs: %s." % (fd_text(viol) if viol else "none"))
+
+
+@gen(S, NFT, "1NF and 2NF", n=60, diff="medium", marks=2)
+def nf_2(r):
+    return nf_23(r, ["highest", "is2", "partial_count", "is2", "partial_count"])
+
+
+@gen(S, NFT, "3NF", n=60, diff="medium", marks=2)
+def nf_3(r):
+    return nf_23(r, ["highest", "is3", "prime", "is3", "prime"])
 
 
 @gen(S, NFT, "BCNF", n=70, diff="hard", marks=2)

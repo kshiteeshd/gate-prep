@@ -242,16 +242,18 @@ function migrateLessons() {
 }
 
 
-/* Databases (v3.3) and Operating Systems (v3.4) were rewritten: accuracy moves to the new topics, and review items whose question no longer exists are dropped once */
+/* Databases (v3.5) and Operating Systems (v3.4) were rewritten: accuracy moves to the new topics, and review items whose question no longer exists are dropped once */
 const OLD_TOPICS = {
-  DBMS: ['dbms33', {'SQL': 'SQL Fundamentals', 'Functional Dependencies & Normalization': 'Functional Dependencies', 'Indexing & File Organization': 'Indexing & B+ Trees', 'Transactions & Concurrency': 'Transactions & Schedules'}],
+  DBMS: ['dbms35', {'SQL': 'SQL Fundamentals', 'Functional Dependencies & Normalization': 'Functional Dependencies', 'Indexing & File Organization': 'Indexing', 'Transactions & Concurrency': 'Serializability', 'Relational Model & Integrity': 'Relational Model', 'ER Model': 'Entities', 'Relational Algebra & Calculus': 'Advanced Operations', 'Normal Forms & Decomposition': 'Third Normal Form', 'Storage & File Organization': 'File Organization', 'Indexing & B+ Trees': 'B-Trees & B+ Trees', 'Transactions & Schedules': 'Serializability', 'Concurrency Control': 'Concurrency Protocols', 'Recovery': 'Log-Based Recovery'}],
   OS: ['os34', {'Processes, Threads & Syscalls': 'Process Concept & States', 'CPU Scheduling': 'Scheduling Fundamentals', 'Synchronization': 'Semaphores', 'Deadlocks': 'Deadlock Avoidance & Safe States', 'Memory Management & Paging': 'Paging', 'File Systems & Disk Scheduling': 'Disk Structure & Scheduling'}]};
 function migrateDbms() {
   Object.entries(OLD_TOPICS).forEach(([subj, [flag, map]]) => {
     if (S.mig && S.mig[flag]) return;
     Object.keys(S.acc).forEach(k => {
       if (!k.startsWith(subj + '|') || !map[k.slice(subj.length + 1)]) return;
-      const a = S.acc[k], to = subj + '|' + map[k.slice(subj.length + 1)], b = S.acc[to] || (S.acc[to] = [0, 0]);
+      const to = subj + '|' + map[k.slice(subj.length + 1)];
+      if (to === k) return;
+      const a = S.acc[k], b = S.acc[to] || (S.acc[to] = [0, 0]);
       b[0] += a[0]; b[1] += a[1]; delete S.acc[k];
     });
     save();
