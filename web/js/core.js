@@ -139,12 +139,18 @@ function subjectSheet() {
   }).join('') + '</div>');
   $$('button', o).forEach(b => b.onclick = () => { S.subject = b.dataset.s; save(); o.remove(); const h = location.hash; if (/^#\/(lesson|drill|dpp)/.test(h)) location.hash = '#/learn'; else route(); });
 }
+function examSheet() {
+  const o = sheet(`<h2 class="h2">Exam date</h2><p class="mut" style="margin:var(--s1) 0 var(--s2)">Used for the countdown on Home. Stored only on this device.</p><input type="date" id="exd" value="${S.exam || ''}" style="padding:10px;border:1px solid var(--line2);border-radius:6px;background:var(--bg);color:var(--ink);width:100%"><div class="row" style="gap:var(--s1);margin-top:var(--s2)"><button class="btn pri" id="exs">Save</button><button class="btn" id="exc">Clear</button></div>`);
+  $('#exs', o).onclick = () => { S.exam = $('#exd', o).value || ''; save(); o.remove(); GP.route(); };
+  $('#exc', o).onclick = () => { S.exam = ''; save(); o.remove(); GP.route(); };
+}
 function menuSheet() {
   const sz = {sm: 'Small', md: 'Default', lg: 'Large', xl: 'Extra large'};
   const o = sheet(`<h2 class="h2">Menu</h2><div class="opts">
     <div class="eyebrow" style="padding:8px 12px 4px">Theme</div>${THEMES.map(([k, n]) => `<button data-t="${k}" class="${S.theme === k ? 'on' : ''}"><span>${n}</span><span>${S.theme === k ? '✓' : ''}</span></button>`).join('')}<hr>
     <button data-a="size"><span>Text size</span><span class="mut">${sz[S.size]} →</span></button>
     <button data-a="density"><span>Spacing</span><span class="mut">${S.density === 'compact' ? 'Compact' : 'Comfortable'} →</span></button>
+    <button data-a="exam"><span>Exam date</span><span class="mut">${S.exam ? S.exam : 'not set'} →</span></button>
     <button data-a="dry"><span>Exam-day dry run for tests</span><span class="mut">${S.dry ? 'On' : 'Off'}</span></button>
     <button data-a="full"><span>Full screen</span><span class="kbd">F11</span></button><hr>
     <button data-a="exp"><span>Export progress</span><span class="mut">backup / move to another device</span></button>
@@ -157,11 +163,12 @@ function menuSheet() {
     const a = b.dataset.a;
     if (a === 'size') { setPref('size', {md: 'lg', lg: 'xl', xl: 'sm', sm: 'md'}[S.size]); o.remove(); menuSheet(); }
     else if (a === 'density') { setPref('density', S.density === 'compact' ? 'comfortable' : 'compact'); o.remove(); menuSheet(); }
+    else if (a === 'exam') { o.remove(); examSheet(); }
     else if (a === 'dry') { setPref('dry', !S.dry); o.remove(); menuSheet(); }
     else { o.remove(); ({full: fullscreen, exp: exportProgress, imp: importProgress, reset: resetAll, quit})[a](); }
   });
 }
-GP.menu = menuSheet; GP.fullscreen = fullscreen;
+GP.menu = menuSheet; GP.examSheet = examSheet; GP.fullscreen = fullscreen;
 
 /* ---------- search (Ctrl+K) ---------- */
 function cmdk() {

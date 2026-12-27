@@ -21,7 +21,7 @@ GP.mountQ = (el, q, o = {}) => {
     if (done) return; done = true; const st = GP.judge(q, sel, num), ok = st === 'ok';
     if (n) $('.nat', el).disabled = true; else $$('.opt', el).forEach((b, i) => { b.disabled = true; b.classList.remove('sel'); if (q.a.includes(i)) b.classList.add('right'); else if (sel.includes(i)) b.classList.add('wrong'); });
     $('.fbw', el).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><p><b class="${ok ? 'ok' : 'no'}">${ok ? 'Correct' : 'Not quite'}</b>${n && !ok ? ` — the answer is <span class="mono">${q.a}${q.tol ? ' (±' + q.tol + ')' : ''}</span>` : ''}</p>${q.e ? para(q.e) : '<p class="mut">No written explanation for this question.</p>'}</div>`;
-    typeset($('.fbw', el)); GP.record(q, ok, o.src); chk.remove(); GP.chrome();
+    typeset($('.fbw', el)); GP.record(q, ok, o.src); o.onDone && o.onDone(ok); chk.remove(); GP.chrome();
   };
   typeset(el);
 };

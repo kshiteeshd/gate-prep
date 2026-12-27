@@ -60,13 +60,14 @@ GP.deck = function (l, prac, ctx) {
   const {esc, $, $$, typeset, lessonDone, nextHref, ensureWidgets, stest, numbered} = ctx;
   const slides = build(l, prac, ctx), L = S().lessons[l.slug] || (S().lessons[l.slug] = {});
   let at = Math.min(Math.max(+L.slide || 0, 0), slides.length - 1); if (at >= slides.length - 1) at = 0;
+  L.n = slides.length;
   const shown = slides.map(() => 0), els = new Map(), phases = [...new Set(slides.map(s => s.phase))];
   const resumed = at > 0;
   const html = `<div class="deck" id="deck" tabindex="-1">
     <div class="d-top"><a class="d-x" href="#/learn" aria-label="Close and go to the lesson list" title="Close (Esc)">✕</a>
       <div class="d-ttl"><b>${esc(l.title)}</b><span id="d-phase"></span></div>
       <button class="d-btn" id="d-out" title="Slide list (O)" aria-label="Slide list" aria-expanded="false">☰ Slides</button><button class="d-btn" id="d-page" title="Read it as one page">Page</button></div>
-    <div class="d-prog"><i id="d-bar"></i></div>
+    <div class="d-seg" id="d-seg">${phases.map(p => `<span data-p="${p}" style="flex:${slides.filter(x => x.phase === p).length}" title="${p}"><i></i></span>`).join('')}</div>
     <div class="d-stage" id="d-stage"><div class="d-slide" id="d-slide"></div></div>
     <div class="d-nav"><button class="btn" id="d-prev">← Back</button><span class="d-count" id="d-count"></span><button class="btn pri" id="d-next">Next →</button></div>
     <div class="d-scrim" id="d-scrim" hidden></div><div class="d-outline" id="d-outline" hidden></div></div>`;
@@ -81,11 +82,11 @@ GP.deck = function (l, prac, ctx) {
         $$('.opt', card).forEach((x, k) => { x.disabled = true; if (k === q[2]) x.classList.add('right'); else if (x === b) x.classList.add('wrong'); });
         $('.fbq', card).innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}"><p><b class="${ok ? 'ok' : 'no'}">${ok ? 'Correct' : 'Not quite'}</b></p><p>${esc(q[3])}</p></div>`; GP.save(); sync(); });
     }
-    if (s.kind === 'prac') GP.mountQ($('.check', d), s.pq, {src: 'lesson', label: `Question ${s.pi + 1} of ${s.pn}`});
+    if (s.kind === 'prac') GP.mountQ($('.check', d), s.pq, {src: 'lesson', label: `Question ${s.pi + 1} of ${s.pn}`, onDone: ok => { L.pc = L.pc || {}; L.pc[s.pi] = ok ? 1 : 0; GP.save(); }});
     if (s.kind === 'end') {
       const qc = Object.values(L.qc || {}), good = qc.filter(Boolean).length;
       d.querySelector('.sl-b').innerHTML = `<div class="d-end"><div class="d-emoji">🎉</div><p class="d-big">${esc(l.title)} — finished.</p>
-        ${qc.length ? `<p class="mut">Quick checks: ${good} of ${l.quick.length} right on the first try.</p>` : ''}
+        ${qc.length ? `<p class="mut">Quick checks: ${good} of ${l.quick.length} right on the first try.</p>` : ''}${Object.keys(L.pc || {}).length ? `<p class="mut">Practice round: ${Object.values(L.pc).filter(Boolean).length} of ${prac.length} correct.</p>` : ''}
         <div class="d-acts">${stest ? `<a class="btn" href="#/test/${stest.id}">${S().done[stest.id] ? 'Retake the test' : 'Take the sub-chapter test'}</a>` : ''}
         <a class="btn" href="#/learn">All lessons</a>${nextHref ? `<a class="btn pri" href="${nextHref[0]}">Next: ${esc(nextHref[1])} →</a>` : ''}</div>
         <button class="d-again" id="d-restart">Review this lesson again</button></div>`;
@@ -98,7 +99,7 @@ GP.deck = function (l, prac, ctx) {
   function sync() {
     const s = slides[at], last = at === slides.length - 1, more = shown[at] < s.frags;
     $('#d-count').textContent = `${at + 1} / ${slides.length}`;
-    $('#d-bar').style.width = (100 * (at + 1) / slides.length) + '%';
+    $$('#d-seg span').forEach(sp => { const idx = slides.map((x, k) => x.phase === sp.dataset.p ? k : -1).filter(k => k >= 0), done = idx.filter(k => k <= at).length; sp.firstChild.style.width = (100 * done / idx.length) + '%'; sp.classList.toggle('cur', slides[at].phase === sp.dataset.p); });
     $('#d-phase').textContent = s.phase;
     $('#d-prev').disabled = at === 0 && !shown[0];
     const nx = $('#d-next'); nx.disabled = last; nx.textContent = more ? 'Next ↓' : s.kind === 'sum' ? 'Finish →' : 'Next →';

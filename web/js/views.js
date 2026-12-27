@@ -195,6 +195,7 @@ V.progress = async () => {
    <div class="heat">${GP.meta.subjects.map(s => `<div class="hr"><b>${esc(s.name)}</b><div class="hcs">${s.topics.map((t, i) => { const x = GP.topicStat(s.code, t); return `<a class="hc ${x.acc === null ? 'z' : x.acc < 40 ? 'b' : x.acc < 70 ? 'm' : 'g'}" href="#/drill/${s.code}/${i}" title="${esc(t)}">${esc(t.length > 26 ? t.slice(0, 25) + '…' : t)}${x.acc !== null ? ' · ' + x.acc + '%' : ''}</a>`; }).join('')}</div></div>`).join('')}</div></div>`;
 };
 
+GP.h = {nextLesson, weakest, running, lessonDone};
 /* wrap the views that need a post-render hook */
 const wrap = (name, hook) => { const f = V[name]; V[name] = async p => { const h = await f(p); const prev = GP.after; GP.after = v => { prev && prev(v); hook(v); }; return h; }; };
 wrap('learn', learnAfter); wrap('tests', v => GP.afterTests(v));
