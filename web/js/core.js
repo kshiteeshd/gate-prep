@@ -113,6 +113,7 @@ function sheet(html, cls = '') {
   $$('.sheetov').forEach(x => x.remove());
   const o = document.createElement('div'); o.className = 'sheetov ' + cls; o.innerHTML = `<div class="sheet">${html}</div>`; document.body.appendChild(o);
   o.onmousedown = e => { if (e.target === o) o.remove(); };
+  const x = document.createElement('button'); x.className = 'sheet-x'; x.setAttribute('aria-label', 'Close'); x.textContent = '✕'; x.onclick = () => o.remove(); o.firstChild.prepend(x);
   return o;
 }
 GP.sheet = sheet;

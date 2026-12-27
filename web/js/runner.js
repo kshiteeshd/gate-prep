@@ -114,7 +114,7 @@ async function practiceRun(cfg, root) {
 }
 
 F.dpp = async (p, root) => {
-  const t = (await GP.tests()).find(x => x.id === p[2]); if (!t) { root.innerHTML = '<div class="page"><p>Test not found.</p></div>'; return; }
+  const t = (await GP.tests()).find(x => x.id === p[2]); if (!t) { root.innerHTML = '<div class="page"><h1 class="h1">Test not found</h1><p class="mut">This link points to a test that no longer exists.</p><a class="btn pri" href="#/tests">Go to Tests</a></div>'; return; }
   practiceRun({key: t.id, tid: t.id, title: t.ti, href: '#/dpp/' + t.id, kind: 'dpp', qids: t.q, subjects: t.u}, root);
 };
 F.drill = async (p, root) => {
@@ -140,7 +140,7 @@ F.review = async (p, root) => {
 
 /* ---------- CBT exam runner ---------- */
 F.test = async (p, root) => {
-  const t = (await GP.tests()).find(x => x.id === p[2]); if (!t) { root.innerHTML = '<div class="page"><p>Test not found.</p></div>'; return; }
+  const t = (await GP.tests()).find(x => x.id === p[2]); if (!t) { root.innerHTML = '<div class="page"><h1 class="h1">Test not found</h1><p class="mut">This link points to a test that no longer exists.</p><a class="btn pri" href="#/tests">Go to Tests</a></div>'; return; }
   root.innerHTML = '<div class="loading">Loading the paper…</div>'; await GP.loadSubjects(t.u);
   const dryNow = S().dry, qs = t.q.map(id => GP.Q(id));
   let R = S().running[t.id];
@@ -220,7 +220,7 @@ F.test = async (p, root) => {
 
 /* ---------- results ---------- */
 V.result = async p => {
-  const h = S().tests[+p[2]]; if (!h) return '<div class="page"><p>Result not found.</p></div>';
+  const h = S().tests[+p[2]]; if (!h) return '<div class="page"><h1 class="h1">Result not found</h1><p class="mut">This result is not stored on this device.</p><a class="btn pri" href="#/tests">Go to Tests</a></div>';
   try { const tt = (await GP.tests()).find(x => x.id === h.tid); if (tt) await GP.loadSubjects(tt.u); } catch (e) {}
   const items = h.items || [], n = items.length, ans = items.filter(x => !x.skipped), acc = pct(ans.filter(x => x.ok).length, ans.length);
   const subs = [...new Set(items.map(x => (GP.qi[x.id] || {}).sub).filter(Boolean))];

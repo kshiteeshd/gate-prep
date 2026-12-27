@@ -30,7 +30,7 @@ function build(l, prac, ctx) {
   const callKind = k => ({key: 'key', tip: 'tip', trap: 'trap', warn: 'trap', note: 'note'}[k] || 'note');
 
   add('Start', numbered ? `${l.section} · Chapter ${l.ch_no}` : `Chapter ${l.ch_no}`, 'title', l.title,
-    `<div class="d-chap">${esc(l.chapter)}</div>
+    `${l.chapter && l.chapter !== l.title ? `<div class="d-chap">${esc(l.chapter)}</div>` : ''}
      <div class="d-meta"><span>${l.minutes} min</span><span>${'★'.repeat(l.weight)}${'☆'.repeat(5 - l.weight)} GATE weight</span>${l.examples.length ? `<span>${l.examples.length} worked examples</span>` : ''}${stest ? `<span>${stest.q.length}-question test</span>` : ''}</div>
      ${concepts.length > 1 ? `<ol class="d-goals">${concepts.map(c => `<li class="frag">${esc(c.h)}</li>`).join('')}</ol>` : ''}`);
   add('Idea', 'The big idea', 'key', 'In one line', `<p class="d-big">${l.key}</p>`);
@@ -50,7 +50,7 @@ function build(l, prac, ctx) {
   l.traps.forEach((t, i) => add('Check', `Common mistake ${i + 1} of ${l.traps.length}`, 'trap', t[0], `<div class="prose"><p>${t[1]}</p></div>`));
   l.quick.forEach((q, i) => add('Check', `Quick check ${i + 1} of ${l.quick.length}`, 'quick', q[0],
     `<div class="check quick"><div class="qopts">${q[1].map((o, k) => `<button class="opt" data-k="${k}"><span class="k">${LET[k]}</span><span>${esc(o)}</span></button>`).join('')}</div><div class="fbq"></div></div>`, {q}));
-  prac.forEach((q, i) => add('Practice', `GATE practice ${i + 1} of ${prac.length}`, 'prac', 'Solve it', '<div class="check"></div>', {pq: q, pi: i, pn: prac.length}));
+  prac.forEach((q, i) => add('Practice', `GATE practice ${i + 1} of ${prac.length}`, 'prac', 'Solve it ' + (i + 1), '<div class="check"></div>', {pq: q, pi: i, pn: prac.length}));
   add('Wrap', 'Summary', 'sum', 'Cheat sheet', `<ul class="ticks">${l.summary.map(b => `<li class="frag">${b}</li>`).join('')}</ul>`);
   add('Wrap', 'Done', 'end', 'Lesson complete', '');
   return sl;
@@ -65,11 +65,11 @@ GP.deck = function (l, prac, ctx) {
   const html = `<div class="deck" id="deck" tabindex="-1">
     <div class="d-top"><a class="d-x" href="#/learn" aria-label="Close and go to the lesson list" title="Close (Esc)">✕</a>
       <div class="d-ttl"><b>${esc(l.title)}</b><span id="d-phase"></span></div>
-      <button class="d-btn" id="d-out" title="Slide list (O)">☰</button><button class="d-btn" id="d-page" title="Read it as one page">Page</button></div>
+      <button class="d-btn" id="d-out" title="Slide list (O)" aria-label="Slide list" aria-expanded="false">☰ Slides</button><button class="d-btn" id="d-page" title="Read it as one page">Page</button></div>
     <div class="d-prog"><i id="d-bar"></i></div>
     <div class="d-stage" id="d-stage"><div class="d-slide" id="d-slide"></div></div>
     <div class="d-nav"><button class="btn" id="d-prev">← Back</button><span class="d-count" id="d-count"></span><button class="btn pri" id="d-next">Next →</button></div>
-    <div class="d-outline" id="d-outline" hidden></div></div>`;
+    <div class="d-scrim" id="d-scrim" hidden></div><div class="d-outline" id="d-outline" hidden></div></div>`;
 
   function mount(s, i) {                                   // build a slide's DOM once and keep it, so answers and widgets persist
     const d = document.createElement('div'); d.className = 'sl k-' + s.kind;
@@ -127,17 +127,18 @@ GP.deck = function (l, prac, ctx) {
     $('#d-next', v).onclick = next; $('#d-prev', v).onclick = prev;
     $('#d-page', v).onclick = () => { S().readPage = 1; GP.save(); GP.route(); };
     const out = $('#d-outline', v);
-    out.innerHTML = '<ul>' + slides.map((s, i) => `<li data-i="${i}"><span class="ph">${esc(s.phase)}</span>${(s.title || '').replace(/<[^>]+>/g, '')}</li>`).join('') + '</ul>';
-    const toggle = () => { out.hidden = !out.hidden; if (!out.hidden) { const on = $('li.on', out); on && on.scrollIntoView({block: 'center'}); } };
+    out.innerHTML = '<div class="d-oh"><b>Slides</b><button class="d-btn" id="d-oc" aria-label="Close slide list">✕ Close</button></div><ul>' + slides.map((s, i) => `<li data-i="${i}"><span class="ph">${esc(s.phase)}</span>${(s.title || '').replace(/<[^>]+>/g, '')}</li>`).join('') + '</ul>';
+    const scrim = $('#d-scrim', v), toggle = () => { out.hidden = !out.hidden; scrim.hidden = out.hidden; $('#d-out', v).setAttribute('aria-expanded', !out.hidden); if (!out.hidden) { const on = $('li.on', out); on && on.scrollIntoView({block: 'center'}); } };
     $('#d-out', v).onclick = toggle;
-    $$('li', out).forEach(li => li.onclick = () => { out.hidden = true; go(+li.dataset.i); });
+    $$('li', out).forEach(li => li.onclick = () => { toggle(); go(+li.dataset.i); });
+    $('#d-oc', v).onclick = toggle; scrim.onclick = toggle;
     const key = e => {
       if (!document.getElementById('deck') || /INPUT|TEXTAREA|SELECT/.test((e.target.tagName || '')) || e.ctrlKey || e.metaKey || e.altKey) return;
       if (['ArrowRight', 'PageDown', 'Enter', ' '].includes(e.key) && !/BUTTON|A/.test(e.target.tagName)) { e.preventDefault(); next(); }
       else if (['ArrowLeft', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
       else if (e.key === 'Home') go(0); else if (e.key === 'End') go(slides.length - 1);
       else if (e.key === 'o' || e.key === 'O') toggle();
-      else if (e.key === 'Escape') { if (!out.hidden) out.hidden = true; else location.hash = '#/learn'; }
+      else if (e.key === 'Escape') { if (!out.hidden) toggle(); else location.hash = '#/learn'; }
     };
     if (window._deckKey) document.removeEventListener('keydown', window._deckKey); window._deckKey = key; document.addEventListener('keydown', key);
     let x0 = null, y0 = 0; const stg = $('#d-stage', v);
