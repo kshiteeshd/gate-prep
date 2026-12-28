@@ -227,10 +227,18 @@ KEYS = {
             ("Context-Free Languages & PDA", r"context.free|pushdown|pda|cfg|cfl|chomsky|ambiguous|derivation|parse tree"),
             ("Closure & Pumping Lemma", r"pumping|closure|closed under|complement|intersection|union of|homomorphism"),
             ("Regular Languages & Finite Automata", r"dfa|nfa|finite automat|regular|minimal|myhill|states|regex|expression")],
-    "DL": [("Sequential Circuits", r"flip.?flop|latch|counter|register|sequential|clock|shift register|state machine|mealy|moore|jk|\bt flip"),
-           ("Number Systems & Arithmetic", r"complement|ieee|floating|binary number|bcd|overflow|gray|radix|excess|decimal|hexadecimal|octal|sign"),
-           ("Combinational Circuits", r"multiplexer|mux|decoder|encoder|adder|subtractor|comparator|half adder|full adder|rom|pla|combinational|carry"),
-           ("Boolean Algebra & Minimization", r"boolean|minimi|k-?map|sop|pos|minterm|maxterm|prime implicant|simplif|nand|nor|gate|expression")],
+    "DL": [("Counters", r"counter|ripple|modulo|mod-"), ("Registers and Shift Registers", r"shift register|ring|johnson|register"),
+           ("State Machines and Sequential Timing", r"state machine|mealy|moore|setup|hold|clock period|frequency|sequence detector|fsm"),
+           ("JK and T Flip-Flops and Conversions", r"flip.?flop|jk|\bt flip|excitation|toggle"), ("Latches and SR/D Flip-Flops", r"latch|sr "),
+           ("Floating-Point Representation", r"ieee|floating|mantissa|exponent"), ("Binary Codes and Error Detection", r"bcd|gray|excess|hamming|parity|ascii|code"),
+           ("Signed Number Representations", r"complement|overflow|sign|range of"), ("Positional Number Systems and Base Conversion", r"radix|base|decimal|hexadecimal|octal|binary number"),
+           ("ROM, PLA and PAL", r"\brom\b|pla|pal|programmable"), ("Multiplexers", r"multiplexer|mux"), ("Decoders and Demultiplexers", r"decoder|demultiplex"),
+           ("Encoders and Priority Encoders", r"encoder|priority"), ("Subtractors and Overflow", r"subtractor|borrow"),
+           ("Ripple-Carry and Carry-Lookahead Adders", r"carry|lookahead|ripple|adder"), ("Comparators, Parity and Multipliers", r"comparator|multiplier|parity"),
+           ("Prime Implicants and Essential Prime Implicants", r"prime implicant|essential"), ("Quine-McCluskey Method", r"quine|mccluskey|tabular"),
+           ("Karnaugh Maps", r"k-?map|karnaugh|minimi|sop|pos"), ("Canonical Forms and Standard Forms", r"minterm|maxterm|canonical"),
+           ("Universal Gates and Functional Completeness", r"nand|nor|universal|functionally complete"), ("Logic Gates and Truth Tables", r"gate|truth table"),
+           ("Boolean Postulates and Theorems", r"boolean|simplif|expression|identity|de morgan")],
     "ENGM": [("Partial Orders & Lattices", r"lattice|poset|partial order|hasse|lub|glb|maximal element"),
              ("Groups & Monoids", r"group|monoid|subgroup|abelian|cyclic|semigroup|isomorphi"),
              ("Propositional & First-Order Logic", r"propositional|predicate|logic|tautolog|satisf|∀|∃|quantifier|valid|implies|equivalent|modus"),
@@ -240,7 +248,7 @@ KEYS = {
 }
 DEFAULT_TOPIC = {"DBMS": "Entities", "OS": "Process Concept & States", "CN": "Layering & Physical Layer", "COA": "Instruction Formats & Addressing Modes",
                  "PDS": "Introduction to C", "ALGO": "Asymptotic Notations", "CD": "Parsing (LL & LR)", "TOC": "Regular Languages & Finite Automata",
-                 "DL": "Boolean Algebra & Minimization", "ENGM": "Sets, Relations & Functions"}
+                 "DL": "Boolean Postulates and Theorems", "ENGM": "Sets, Relations & Functions"}
 
 
 def garbled(stem, options):
