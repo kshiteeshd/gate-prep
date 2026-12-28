@@ -239,10 +239,16 @@ KEYS = {
            ("Syntax-Directed Translation", r"syntax.directed|attribute|synthesized|inherited|translation scheme|sdt|sdd"),
            ("Intermediate Code & Runtime", r"three.address|intermediate|quadruple|triple|activation record|runtime|stack frame|parameter passing|call by|scope|symbol table"),
            ("Code Optimization & Data Flow", r"optimi|basic block|live variable|data.flow|dead code|common subexpression|register allocation|available expression|reaching definition|loop")],
-    "TOC": [("Turing Machines & Decidability", r"turing|decidab|undecidab|recursive|halting|rice|reduction|recursively enumerable|np"),
-            ("Context-Free Languages & PDA", r"context.free|pushdown|pda|cfg|cfl|chomsky|ambiguous|derivation|parse tree"),
-            ("Closure & Pumping Lemma", r"pumping|closure|closed under|complement|intersection|union of|homomorphism"),
-            ("Regular Languages & Finite Automata", r"dfa|nfa|finite automat|regular|minimal|myhill|states|regex|expression")],
+    "TOC": [("Post Correspondence Problem and Undecidable CFL Problems", r"post correspondence|pcp"), ("Reductions and Rice's Theorem", r"rice|reduction"),
+            ("The Halting Problem and Undecidability", r"halting|undecidab"), ("Linear Bounded Automata and Context-Sensitive Languages", r"linear bounded|context.sensitive"),
+            ("Recursive and Recursively Enumerable Languages", r"recursively enumerable|recursive language"), ("Decidable Problems", r"decidab"),
+            ("Turing Machine Basics", r"turing"), ("Pumping Lemma and Decision Properties of CFLs", r"pumping.*(cfl|context.free)"),
+            ("Pumping Lemma and Decision Properties of Regular Languages", r"pumping"), ("Closure Properties of Context-Free Languages", r"(cfl|context.free).*(closed|closure|intersection|complement)"),
+            ("Closure Properties of Regular Languages", r"closed under|closure|homomorphism"), ("Parse Trees and Ambiguity", r"ambiguous|parse tree"),
+            ("Simplification and Normal Forms", r"chomsky normal|greibach|useless|unit production"), ("Chomsky Hierarchy", r"chomsky|type [0-3]"),
+            ("Deterministic and Nondeterministic PDAs", r"deterministic pushdown|dpda|npda"), ("Pushdown Automata", r"pushdown|pda|stack"),
+            ("Context-Free Grammars and Derivations", r"grammar|derivation|cfg"), ("DFA Minimisation and Myhill-Nerode", r"minimal|myhill|equivalent states"),
+            ("Regular Expressions", r"regular expression|regex"), ("NFA and Epsilon-NFA", r"nfa|epsilon"), ("DFA Design", r"dfa|finite automat")],
     "DL": [("Counters", r"counter|ripple|modulo|mod-"), ("Registers and Shift Registers", r"shift register|ring|johnson|register"),
            ("State Machines and Sequential Timing", r"state machine|mealy|moore|setup|hold|clock period|frequency|sequence detector|fsm"),
            ("JK and T Flip-Flops and Conversions", r"flip.?flop|jk|\bt flip|excitation|toggle"), ("Latches and SR/D Flip-Flops", r"latch|sr "),
@@ -263,7 +269,7 @@ KEYS = {
              ("Sets, Relations & Functions", r"relation|function|set|reflexive|symmetric|transitive|equivalence|injective|surjective|bijective|cardinality|partition|power set")],
 }
 DEFAULT_TOPIC = {"DBMS": "Entities", "OS": "Process Concept & States", "CN": "Layering & Physical Layer", "COA": "Instruction Formats",
-                 "PDS": "Introduction to C", "ALGO": "Asymptotic Notations", "CD": "Parsing (LL & LR)", "TOC": "Regular Languages & Finite Automata",
+                 "PDS": "Introduction to C", "ALGO": "Asymptotic Notations", "CD": "Parsing (LL & LR)", "TOC": "DFA Design",
                  "DL": "Boolean Postulates and Theorems", "ENGM": "Sets, Relations & Functions"}
 
 
