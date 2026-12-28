@@ -25,18 +25,18 @@ C("PDS", "Recursion", "Concepts", [
 ])
 
 C("PDS", "Arrays, Stacks & Queues", "Concepts", [
-    ("e", 1, "s", "A stack follows", ["LIFO order", "FIFO order", "random order", "priority order"], 0, "Last in, first out."),
+    ("e", 1, "s", "A stack follows", ["LIFO order", "FIFO order", "random order", "priority order"], 0, "A stack removes the most recently pushed item first: last in, first out (LIFO)."),
     ("e", 1, "s", "Which data structure is best suited for implementing a breadth-first search?", ["Queue", "Stack", "Heap", "Binary search tree"], 0, "FIFO ordering visits level by level."),
     ("m", 1, "s", "Function-call management and expression evaluation (postfix) use a", ["stack", "queue", "deque", "priority queue"], 0, "Operands/activation records are pushed and popped."),
     ("m", 2, "s", "In an array-based circular queue of size n, the queue is full when", ["(rear + 1) mod n == front (with one slot left empty)", "rear == front", "rear == n", "front == 0"], 0, "Equality of front and rear denotes empty."),
-    ("m", 1, "s", "The time complexity of enqueue and dequeue in a linked-list queue with head and tail pointers is", ["O(1) each", "O(n) each", "O(log n)", "O(1) and O(n)"], 0, "No traversal needed."),
+    ("m", 1, "s", "The time complexity of enqueue and dequeue in a linked-list queue with head and tail pointers is", ["O(1) each", "O(n) each", "O(log n)", "O(1) and O(n)"], 0, "With head and tail pointers no traversal is needed, so each operation is O(1)."),
     ("h", 2, "s", "Accessing arr[i][j] of a row-major 2D array with C columns uses address", ["base + (i·C + j)·size", "base + (j·R + i)·size", "base + (i + j)·size", "base + i·j·size"], 0, "Column-major swaps the roles."),
     ("h", 2, "m", "Which operations can be done in O(1) on a stack implemented with an array? (select all)", ["push", "pop", "peek", "search for a given value"], [0, 1, 2], "Searching requires scanning."),
-    ("h", 2, "s", "A deque supports", ["insertion and deletion at both ends", "insertion at one end only", "random access only", "sorted insertion"], 0, "Double-ended queue."),
+    ("h", 2, "s", "A deque supports", ["insertion and deletion at both ends", "insertion at one end only", "random access only", "sorted insertion"], 0, "A deque is a double-ended queue: items can be added and removed at both ends."),
 ])
 
 C("PDS", "Linked Lists", "Concepts", [
-    ("e", 1, "s", "Compared with arrays, linked lists", ["allow O(1) insertion/deletion at a known position but have O(n) random access", "have O(1) random access", "use less memory per element", "cannot grow"], 0, "Pointers add overhead."),
+    ("e", 1, "s", "Compared with arrays, linked lists", ["allow O(1) insertion/deletion at a known position but have O(n) random access", "have O(1) random access", "use less memory per element", "cannot grow"], 0, "Linked lists give O(1) insertion at a known position, but reaching the i-th element takes O(n) and each node stores a pointer."),
     ("m", 1, "s", "Deleting a node whose address is known in a SINGLY linked list (without the previous pointer) normally takes", ["O(n)", "O(1)", "O(log n)", "O(n²)"], 0, "You must find the predecessor (unless you copy the next node's data)."),
     ("m", 1, "s", "In a doubly linked list, deleting a node given a pointer to it takes", ["O(1)", "O(n)", "O(log n)", "O(√n)"], 0, "Both neighbours are directly reachable."),
     ("m", 2, "s", "Floyd's tortoise-and-hare algorithm detects", ["a cycle in O(n) time and O(1) space", "the middle node only", "the largest element", "palindromes"], 0, "The fast pointer eventually meets the slow one inside a cycle."),
@@ -45,7 +45,7 @@ C("PDS", "Linked Lists", "Concepts", [
 ])
 
 C("PDS", "Trees & BST", "Concepts", [
-    ("e", 1, "s", "An inorder traversal of a binary search tree produces keys in", ["sorted (ascending) order", "descending order", "level order", "random order"], 0, "Left, root, right."),
+    ("e", 1, "s", "An inorder traversal of a binary search tree produces keys in", ["sorted (ascending) order", "descending order", "level order", "random order"], 0, "Inorder visits left subtree, root, then right subtree, which gives ascending order in a BST."),
     ("e", 1, "s", "The height of a balanced BST with n nodes is", ["O(log n)", "O(n)", "O(n log n)", "O(1)"], 0, "Skewed BSTs have height O(n)."),
     ("m", 1, "s", "In an AVL tree the balance factor of every node is", ["−1, 0 or +1", "0 only", "any integer", "≥ 0"], 0, "Height difference of the subtrees."),
     ("m", 2, "s", "An AVL tree insertion requires at most", ["one single or one double rotation", "log n rotations", "n rotations", "two double rotations"], 0, "After the first rebalancing, heights are restored."),

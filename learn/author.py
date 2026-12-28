@@ -46,6 +46,21 @@ class Author:
         raise KeyError(slug)
 
 
+def adopt(A, slug, defs, subs, title=None, new_slug=None, trim_title=True):
+    """Re-use a lesson that was written as one coherent piece in an earlier version, placing it in the current chapter."""
+    import re
+    import learn
+    old = next(l for l in learn.LESSONS if l["slug"] == slug)
+    t = title or old["title"]
+    if trim_title and not title:
+        t = re.sub(r"^\d+\s*·\s*", "", t)
+    parts = [dict(h=h, md=b) for h, b in old.get("book", [])] + [dict(p) for p in old["sections"]]
+    A.items.append(("lesson", dict(slug=new_slug or slug, title=t, key=old["key"], summary=list(old["summary"]), parts=parts, examples=list(old["examples"]),
+                                   traps=list(old["traps"]), quick=list(old["quick"]), defs=list(defs), subs=list(subs), analogy=old.get("analogy"),
+                                   widget=old.get("widget") or "none", hint=old.get("widget_hint", ""), proofs=list(old.get("proofs", [])),
+                                   notes=list(old.get("notes", [])), weight=old.get("weight", 4))))
+
+
 def _words(l):
     import re
     t = [l["key"]] + [p["md"] for p in l["sections"]] + [x[1] for x in l["proofs"] + l["notes"]]

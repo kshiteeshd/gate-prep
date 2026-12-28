@@ -553,7 +553,7 @@ def h_hash(r):
     ks = " ".join(map(str, keys))
     if kind == "longest": return nat(r, "Keys %s are inserted into a hash table with chaining, %s. Length of the longest chain?" % (ks, h), max(map(len, tab)), "Bucket sizes: %s." % [len(x) for x in tab])
     if kind == "empty": return nat(r, "Keys %s are inserted into a hash table with chaining, %s. How many buckets remain empty?" % (ks, h), sum(1 for x in tab if not x), "Bucket sizes: %s." % [len(x) for x in tab])
-    if kind == "load": return nat(r, "A hash table of %d slots using chaining stores %d keys. Load factor (up to 3 decimals)?" % (m, len(keys)), round(len(keys) / m, 3), "n/m.", tol=0.001)
+    if kind == "load": return nat(r, "A hash table of %d slots using chaining stores %d keys. Load factor (up to 3 decimals)?" % (m, len(keys)), round(len(keys) / m, 3), "The load factor is the number of keys divided by the number of slots, n / m.", tol=0.001)
     srch = sum(len(x) * (len(x) + 1) // 2 for x in tab)
     return nat(r, "Keys %s are inserted into a hash table with chaining (new keys appended at the END of a chain), %s. If every key is searched exactly once, the total number of key comparisons for successful searches is" % (ks, h), srch, "Position-in-chain summed over all keys: %d." % srch)
 

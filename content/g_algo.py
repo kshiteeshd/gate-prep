@@ -355,9 +355,9 @@ def s_hash(r):
     if any(k not in t for k in keys):
         raise Skip()
     if r.random() < 0.5:
-        return nat(r, "Keys %s are inserted in this order into an empty hash table of size %d using %s. Total number of collisions (occupied slots probed) during all insertions?" % (keys, m, nm), coll, "Table: %s." % t)
+        return nat(r, "Keys %s are inserted in this order into an empty hash table of size %d using %s. Total number of collisions (occupied slots probed) during all insertions?" % (keys, m, nm), coll, "Table: %s." % ["-" if x is None else x for x in t])
     last = t.index(keys[-1])
-    return nat(r, "Keys %s are inserted in this order into an empty hash table of size %d using %s. At which slot (0-indexed) does the last key %d end up?" % (keys, m, nm, keys[-1]), last, "Final table: %s." % t)
+    return nat(r, "Keys %s are inserted in this order into an empty hash table of size %d using %s. At which slot (0-indexed) does the last key %d end up?" % (keys, m, nm, keys[-1]), last, "Final table: %s." % ["-" if x is None else x for x in t])
 
 
 @gen(S, SS, "Lower bounds", n=25, diff="medium")
