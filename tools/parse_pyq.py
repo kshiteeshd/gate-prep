@@ -234,11 +234,18 @@ KEYS = {
              ("Efficient Sorting", r"sort|merge|quick|binary search|heap|selection|insertion|bubble|median|partition|comparison"),
              ("Substitution and Iteration Methods", r"recurrence|master theorem|divide and conquer|t\(n\)|strassen|closest pair"),
              ("Asymptotic Notations", r"asymptotic|big.?o|θ|ω|growth|time complexity|order of|o\(|loop")],
-    "CD": [("Lexical Analysis", r"lexical|token|lexeme|regular expression|lex |scanner|input buffer"),
-           ("Parsing (LL & LR)", r"parser|parsing|ll\(1\)|lr|slr|lalr|first|follow|shift|reduce|grammar|ambiguous|left recursion|handle|production"),
-           ("Syntax-Directed Translation", r"syntax.directed|attribute|synthesized|inherited|translation scheme|sdt|sdd"),
-           ("Intermediate Code & Runtime", r"three.address|intermediate|quadruple|triple|activation record|runtime|stack frame|parameter passing|call by|scope|symbol table"),
-           ("Code Optimization & Data Flow", r"optimi|basic block|live variable|data.flow|dead code|common subexpression|register allocation|available expression|reaching definition|loop")],
+    "CD": [("Code Generation and Register Allocation", r"register|sethi|graph colou?ring"), ("Loop Optimization", r"loop|induction|invariant|strength"),
+           ("Data Flow Analysis", r"live|reaching|available expression|data.?flow|dead"), ("Basic Blocks and Flow Graphs", r"basic block|leader|flow graph|control flow"),
+           ("Local Optimization and DAGs", r"dag|common subexpression|optimi|peephole|constant folding"), ("Runtime Environments", r"activation|stack frame|display|access link|static link|runtime|run.time"),
+           ("Parameter Passing and Storage", r"call by|pass(ed)? by|parameter|dynamic scop|static scop"), ("Control Flow and Backpatching", r"backpatch|short.circuit|jump|goto|while"),
+           ("Three-Address Code", r"three.address|quadruple|triple"), ("Intermediate Representations", r"intermediate|postfix|syntax tree"), ("Type Checking", r"type|array|offset|address of"),
+           ("Attribute Evaluation Order", r"l-attributed|s-attributed|dependency|inherited"), ("Translation Schemes", r"translation scheme|print|action"),
+           ("Syntax-Directed Definitions", r"attribute|synthesi|sdd|syntax.directed"), ("CLR(1) and LALR(1) Parsers", r"clr|lalr|lr\(1\)|canonical"), ("LR(0) and SLR(1) Parsers", r"slr|lr\(0\)|items?\b|augment"),
+           ("Operator Precedence Parsing", r"operator precedence|operator grammar"), ("Shift-Reduce Parsing and Handles", r"shift|reduce|handle|bottom.up"),
+           ("Recursive Descent and Predictive Parsers", r"recursive descent|predictive"), ("LL(1) Parsing", r"ll\(1\)|parsing table|top.down"), ("FIRST and FOLLOW", r"first|follow"),
+           ("Grammar Transformations", r"left recursion|left factor"), ("Grammars for Programming Languages", r"ambiguous|precedence|associativ|grammar"),
+           ("Symbol Tables and Error Handling", r"symbol table|error"), ("Finite Automata for Scanners", r"dfa|nfa|regular|automat|buffer"),
+           ("Lexical Analysis and Tokens", r"token|lexeme|lexical|lexer|scanner"), ("Compiler Structure and Phases", r"phase|compiler|interpreter|pass")],
     "TOC": [("Post Correspondence Problem and Undecidable CFL Problems", r"post correspondence|pcp"), ("Reductions and Rice's Theorem", r"rice|reduction"),
             ("The Halting Problem and Undecidability", r"halting|undecidab"), ("Linear Bounded Automata and Context-Sensitive Languages", r"linear bounded|context.sensitive"),
             ("Recursive and Recursively Enumerable Languages", r"recursively enumerable|recursive language"), ("Decidable Problems", r"decidab"),
@@ -269,7 +276,7 @@ KEYS = {
              ("Sets, Relations & Functions", r"relation|function|set|reflexive|symmetric|transitive|equivalence|injective|surjective|bijective|cardinality|partition|power set")],
 }
 DEFAULT_TOPIC = {"DBMS": "Entities", "OS": "Process Concept & States", "CN": "Layering & Physical Layer", "COA": "Instruction Formats",
-                 "PDS": "Introduction to C", "ALGO": "Asymptotic Notations", "CD": "Parsing (LL & LR)", "TOC": "DFA Design",
+                 "PDS": "Introduction to C", "ALGO": "Asymptotic Notations", "CD": "LL(1) Parsing", "TOC": "DFA Design",
                  "DL": "Boolean Postulates and Theorems", "ENGM": "Sets, Relations & Functions"}
 
 

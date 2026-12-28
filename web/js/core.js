@@ -258,6 +258,7 @@ const OLD_TOPICS = {
   ALGO: ['algo42', {'Asymptotic Analysis': 'Asymptotic Notations', 'Recurrences & Divide and Conquer': "Master's Theorem", 'Sorting & Searching': 'Efficient Sorting', 'Greedy Algorithms': 'Greedy Strategy', 'Dynamic Programming': 'DP Fundamentals', 'Graph Algorithms': 'Graph Properties and Analysis', 'Complexity Classes': 'P, NP and NP-Completeness'}],
   DL: ['dl43', {'Boolean Algebra & Minimization': 'Karnaugh Maps', 'Combinational Circuits': 'Multiplexers', 'Number Systems & Arithmetic': 'Signed Number Representations', 'Sequential Circuits': 'Counters'}],
   COA: ['coa44', {'Instruction Formats & Addressing Modes': 'Addressing Modes', 'Datapath & Control Unit': 'Hardwired Control', 'Pipelining': 'Data Hazards and Forwarding', 'Cache & Memory Hierarchy': 'Cache Mapping and Address Breakdown', 'I/O, Interrupts & DMA': 'Direct Memory Access'}],
+  CD: ['cd46', {'Lexical Analysis': 'Lexical Analysis and Tokens', 'Parsing (LL & LR)': 'LL(1) Parsing', 'Syntax-Directed Translation': 'Syntax-Directed Definitions', 'Intermediate Code & Runtime': 'Three-Address Code', 'Code Optimization & Data Flow': 'Data Flow Analysis'}],
   TOC: ['toc45', {'Regular Languages & Finite Automata': 'DFA Design', 'Context-Free Languages & PDA': 'Context-Free Grammars and Derivations', 'Closure & Pumping Lemma': 'Closure Properties of Regular Languages', 'Turing Machines & Decidability': 'Decidable Problems'}]};
 function migrateDbms() {
   Object.entries(OLD_TOPICS).forEach(([subj, [flag, map]]) => {
